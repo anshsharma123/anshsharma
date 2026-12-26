@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Himal Roast — Coffee House</title>
+<meta name="description" content="Himal Roast — a slow-coffee house in Jhamsikhel, Lalitpur. Single-origin pour-overs and honey lattes, served daily.">
+<style>
+  :root {
+    /* Warm, Earthy Color Palette for Nepali Coffee House */
+    --background: #1f1814;          /* Deep charcoal-brown - warm dark base */
+    --background-soft: #3d2f27;     /* Warm taupe - subtle contrast layer */
+    --text-cream: #f0e4d0;          /* Warm off-white - premium, readable */
+    --accent-copper: #a0672d;       /* Rich copper-bronze - luxurious warmth */
+    --accent-bright: #d4a574;       /* Golden ochre - warm highlight accent */
+    --highlight-sage: #7a9b8e;      /* Muted sage green - earthy, sophisticated */
+    
+    /* Legacy aliases for compatibility */
+    --bark: #1f1814;
+    --bark-soft: #3d2f27;
+    --cream: #f0e4d0;
+    --copper: #a0672d;
+    --copper-bright: #d4a574;
+    --sage: #7a9b8e;
+    --line: rgba(240,228,208,0.14);
+    --display: 'Fraunces', Georgia, serif;
+    --body: 'Inter', 'Segoe UI', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bark); color: var(--cream); font-family: var(--body); line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- NAV ---------- */
+  header { position: sticky; top: 0; z-index: 50; background: rgba(36,26,20,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 28px; max-width: 1120px; margin: 0 auto; }
+  .logo { font-family: var(--display); font-size: 1.35rem; letter-spacing: 0.02em; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+  .logo-mark { width: 28px; height: 28px; border: 1.5px solid var(--copper-bright); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; color: var(--copper-bright); }
+  .nav-links { display: flex; gap: 34px; font-size: 0.88rem; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(243,234,217,0.75); }
+  .nav-links a:hover { color: var(--copper-bright); }
+  .nav-cta { background: var(--copper); color: var(--bark); padding: 9px 18px; border-radius: 3px; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.02em; }
+  .nav-cta:hover { background: var(--copper-bright); }
+  .menu-toggle { display: none; background: none; border: none; color: var(--cream); font-size: 1.6rem; cursor: pointer; line-height: 1; }
+
+  .mobile-menu { display: none; flex-direction: column; background: var(--bark-soft); border-bottom: 1px solid var(--line); padding: 8px 28px 20px; }
+  .mobile-menu a { padding: 12px 0; font-size: 0.95rem; border-bottom: 1px solid var(--line); text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.85rem; color: rgba(243,234,217,0.8); }
+  .mobile-menu a:last-child { border-bottom: none; }
+  .mobile-menu.open { display: flex; }
+
+  @media (max-width: 780px) {
+    .nav-links, .nav-cta.desktop-only { display: none; }
+    .menu-toggle { display: block; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero { position: relative; padding: 90px 28px 80px; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .hero::before { content: ""; position: absolute; top: -30%; right: -10%; width: 520px; height: 520px; background: radial-gradient(circle, rgba(193,122,61,0.35), transparent 65%); filter: blur(10px); pointer-events: none; }
+  .hero-inner { position: relative; max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 50px; align-items: center; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage); margin-bottom: 22px; }
+  .eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--sage); }
+  h1 { font-family: var(--display); font-size: clamp(2.3rem, 5vw, 3.5rem); line-height: 1.08; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 22px; }
+  h1 em { font-style: italic; color: var(--copper-bright); }
+  .hero p.lede { font-size: 1.06rem; color: rgba(243,234,217,0.78); max-width: 46ch; margin-bottom: 32px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary { background: var(--copper-bright); color: var(--bark); padding: 14px 26px; border-radius: 3px; font-weight: 600; font-size: 0.95rem; display: inline-block; border: none; cursor: pointer; font-family: var(--body); }
+  .btn-primary:hover { background: #f0a862; }
+  .btn-ghost { border: 1px solid rgba(243,234,217,0.3); padding: 14px 26px; border-radius: 3px; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-ghost:hover { border-color: var(--copper-bright); color: var(--copper-bright); }
+
+  .hero-stats { display: flex; gap: 30px; margin-top: 40px; padding-top: 26px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+  .hero-stats div { font-family: var(--display); font-size: 1.5rem; color: var(--copper-bright); }
+  .hero-stats span { display: block; font-family: var(--body); font-size: 0.76rem; color: rgba(243,234,217,0.6); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  .hero-visual { position: relative; aspect-ratio: 4/5; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); background: var(--bark-soft); }
+  .hero-visual-tag { position: absolute; left: 16px; bottom: 16px; background: rgba(36,26,20,0.85); border: 1px solid var(--line); border-radius: 4px; padding: 12px 16px; font-size: 0.82rem; backdrop-filter: blur(4px); }
+  .hero-visual-tag strong { color: var(--copper-bright); display: block; font-family: var(--display); font-size: 1rem; }
+
+  @media (max-width: 780px) { .hero-inner { grid-template-columns: 1fr; } .hero { padding: 50px 20px 50px; } }
+
+  /* ---------- SECTION ---------- */
+  .section { padding: 80px 28px; border-bottom: 1px solid var(--line); }
+  .section-head { max-width: 620px; margin: 0 auto 50px; text-align: center; }
+  .section-head .eyebrow { justify-content: center; }
+  .section-head .eyebrow::before { display: none; }
+  .section-head h2 { font-family: var(--display); font-size: clamp(1.8rem, 3.4vw, 2.4rem); font-weight: 600; letter-spacing: -0.01em; }
+  .section-head p { color: rgba(243,234,217,0.65); margin-top: 14px; font-size: 1rem; }
+
+  /* ---------- MENU ---------- */
+  .menu-grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .menu-item { background: var(--bark); padding: 16px; display: flex; align-items: flex-start; gap: 16px; }
+  .menu-image { width: 110px; height: 110px; border-radius: 6px; object-fit: cover; flex-shrink: 0; transition: transform 0.3s ease; }
+  .menu-item:hover .menu-image { transform: scale(1.05); }
+  .menu-content { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .menu-item h4 { font-family: var(--display); font-size: 1.05rem; font-weight: 600; margin-bottom: 6px; }
+  .menu-item p { font-size: 0.85rem; color: rgba(243,234,217,0.55); max-width: 32ch; margin-bottom: 0; }
+  .menu-price { font-family: var(--display); color: var(--copper-bright); font-size: 1.1rem; white-space: nowrap; flex-shrink: 0; text-align: right; padding-top: 2px; }
+  @media (max-width: 780px) { .menu-grid { grid-template-columns: 1fr; } }
+
+  /* ---------- ABOUT ---------- */
+  .about { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 55px; align-items: center; }
+  .about-visual { aspect-ratio: 1/1; border-radius: 6px; border: 1px solid var(--line); overflow: hidden; }
+  .about h3 { font-family: var(--display); font-size: 1.85rem; font-weight: 600; margin-bottom: 18px; }
+  .about p { color: rgba(243,234,217,0.72); margin-bottom: 16px; font-size: 1rem; max-width: 52ch; }
+  @media (max-width: 780px) { .about { grid-template-columns: 1fr; } }
+
+  /* ---------- GALLERY ---------- */
+  .gallery { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .gallery a { aspect-ratio: 3/4; border-radius: 4px; overflow: hidden; border: 1px solid var(--line); display: block; }
+  .gallery img { transition: transform 0.4s ease; }
+  .gallery a:hover img { transform: scale(1.06); }
+  @media (max-width: 780px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+
+  /* ---------- VISIT / CONTACT ---------- */
+  .visit { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 55px; }
+  .visit-info h3 { font-family: var(--display); font-size: 1.55rem; margin-bottom: 20px; }
+  .visit-row { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .visit-row .k { width: 90px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--sage); flex-shrink: 0; padding-top: 2px; }
+  .visit-row .v { font-size: 0.97rem; color: rgba(243,234,217,0.85); }
+  .cta-row { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+  .whatsapp-cta { display: inline-flex; align-items: center; gap: 10px; background: #2fae5b; color: #fff; padding: 13px 22px; border-radius: 3px; font-weight: 600; font-size: 0.9rem; }
+  .whatsapp-cta:hover { background: #26a04f; }
+  .map-cta { display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(243,234,217,0.3); padding: 13px 22px; border-radius: 3px; font-weight: 600; font-size: 0.9rem; }
+  .map-cta:hover { border-color: var(--copper-bright); color: var(--copper-bright); }
+
+  form { display: flex; flex-direction: column; gap: 14px; }
+  form input, form textarea { background: var(--bark-soft); border: 1px solid var(--line); color: var(--cream); padding: 13px 14px; border-radius: 3px; font-family: var(--body); font-size: 0.95rem; width: 100%; }
+  form input::placeholder, form textarea::placeholder { color: rgba(243,234,217,0.4); }
+  form input:focus, form textarea:focus { outline: 2px solid var(--copper-bright); outline-offset: 1px; border-color: transparent; }
+  form textarea { resize: vertical; min-height: 100px; }
+  form button { background: var(--copper-bright); color: var(--bark); border: none; padding: 14px; border-radius: 3px; font-weight: 600; font-size: 0.95rem; cursor: pointer; margin-top: 4px; font-family: var(--body); }
+  form button:hover { background: #f0a862; }
+  .form-note { font-size: 0.8rem; color: rgba(243,234,217,0.5); }
+  .form-success { display: none; background: rgba(124,138,110,0.18); border: 1px solid var(--sage); color: var(--cream); padding: 14px 16px; border-radius: 4px; font-size: 0.9rem; }
+  .form-success.show { display: block; }
+  .form-error { display: none; background: rgba(224,131,131,0.18); border: 1px solid #e08383; color: #f0a8a8; padding: 14px 16px; border-radius: 4px; font-size: 0.9rem; }
+  .form-error.show { display: block; }
+  .field-error { color: #e08383; font-size: 0.78rem; display: none; }
+  .field-error.show { display: block; }
+
+  @media (max-width: 780px) { .visit { grid-template-columns: 1fr; } .section { padding: 55px 20px; } }
+
+  /* ---------- FOOTER ---------- */
+  footer { padding: 36px 28px; text-align: center; font-size: 0.82rem; color: rgba(243,234,217,0.45); }
+  footer .demo-tag { margin-top: 10px; display: inline-block; border: 1px dashed rgba(224,149,79,0.5); color: var(--copper-bright); padding: 6px 14px; border-radius: 20px; font-size: 0.76rem; letter-spacing: 0.03em; }
+
+  :focus-visible { outline: 2px solid var(--copper-bright); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .gallery img { transition: none; } }
+
+  /* ---------- FADE-IN SCROLL ANIMATION ---------- */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .section { opacity: 1; }
+  .section.visible {
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .section { opacity: 1; }
+    .section.visible { animation: none; }
+  }
+
+  /* ---------- NAVBAR SCROLL EFFECT ---------- */
+  header { transition: all 0.3s ease; }
+  header.scrolled {
+    padding-top: 6px;
+    padding-bottom: 6px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  }
+  header.scrolled nav { padding: 8px 28px; }
+  header.scrolled .logo { font-size: 1.2rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo"><span class="logo-mark">॥</span> Himal Roast</div>
+    <div class="nav-links">
+      <a href="#menu">Menu</a>
+      <a href="#about">Our Story</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#visit">Visit Us</a>
+    </div>
+    <a href="#visit" class="nav-cta desktop-only">Reserve a Table</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#menu">Menu</a>
+    <a href="#about">Our Story</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#visit">Visit Us</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Kathmandu · Est. 2023</div>
+      <h1>Coffee, roasted <em>slow</em>. Served with the mountains in view.</h1>
+      <p class="lede">A quiet corner for single-origin pour-overs, Himalayan honey lattes, and conversations that run long. Open daily from sunrise to sunset.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn-primary">See the Menu</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Jhamsikhel+Lalitpur+Nepal" target="_blank" rel="noopener" class="btn-ghost">📍 Get Directions</a>
+      </div>
+      <div class="hero-stats">
+        <div>4.8<span>Google Rating</span></div>
+        <div>12+<span>Roast Origins</span></div>
+        <div>7AM–8PM<span>Open Daily</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80" alt="Pour-over coffee being poured at Himal Roast" loading="lazy">
+      <div class="hero-visual-tag"><strong>Today's Pour</strong>Ilam Estate, washed process</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="menu">
+  <div class="section-head">
+    <div class="eyebrow">The Menu</div>
+    <h2>A short list, done properly</h2>
+    <p>We keep it small so every cup gets attention. Ask your barista what's brewing today.</p>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-item">
+      <img class="menu-image" src="https://images.unsplash.com/photo-1510785307336-d86bafc02130?w=400&q=80" alt="Himalayan Pour-Over - single-origin coffee" loading="lazy">
+      <div class="menu-content">
+        <div><h4>Himalayan Pour-Over</h4><p>Single-origin, rotating weekly</p></div>
+      </div>
+      <div class="menu-price">Rs 320</div>
+    </div>
+    <div class="menu-item">
+      <img class="menu-image" src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&q=80" alt="Honey Cardamom Latte with local Ilam honey" loading="lazy">
+      <div class="menu-content">
+        <div><h4>Honey Cardamom Latte</h4><p>Local Ilam honey, fresh cardamom</p></div>
+      </div>
+      <div class="menu-price">Rs 280</div>
+    </div>
+    <div class="menu-item">
+      <img class="menu-image" src="https://images.unsplash.com/photo-1517668808822-9ebb02ae2a0e?w=400&q=80" alt="Cold Brew coffee served over ice" loading="lazy">
+      <div class="menu-content">
+        <div><h4>Cold Brew</h4><p>Steeped 18 hours, served over ice</p></div>
+      </div>
+      <div class="menu-price">Rs 260</div>
+    </div>
+    <div class="menu-item">
+      <img class="menu-image" src="https://images.unsplash.com/photo-1585521624871-0f8acbbba971?w=400&q=80" alt="Sel Roti & Butter - Nepali traditional fried pastry" loading="lazy">
+      <div class="menu-content">
+        <div><h4>Sel Roti & Butter</h4><p>House-made, served warm</p></div>
+      </div>
+      <div class="menu-price">Rs 180</div>
+    </div>
+    <div class="menu-item">
+      <img class="menu-image" src="https://images.unsplash.com/photo-1556742212-5b321f3c261d?w=400&q=80" alt="Matcha Cloud - ceremonial matcha latte with foam" loading="lazy">
+      <div class="menu-content">
+        <div><h4>Matcha Cloud</h4><p>Ceremonial grade, oat milk</p></div>
+      </div>
+      <div class="menu-price">Rs 300</div>
+    </div>
+    <div class="menu-item">
+      <img class="menu-image" src="https://images.unsplash.com/photo-1555939594-58d7cb561027?w=400&q=80" alt="Choila Toastie - spiced Nepali meat toast" loading="lazy">
+      <div class="menu-content">
+        <div><h4>Choila Toastie</h4><p>Spiced buff, house sauce</p></div>
+      </div>
+      <div class="menu-price">Rs 340</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="about">
+    <div class="about-visual">
+      <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=700&q=80" alt="Barista preparing coffee behind the counter" loading="lazy">
+    </div>
+    <div>
+      <div class="eyebrow">Our Story</div>
+      <h3>Started with one kettle and a rooftop view</h3>
+      <p>Himal Roast began as a weekend pour-over stall before growing into a full café. We work directly with growers in Ilam and Gulmi, roasting in small batches so every cup tastes like where it came from.</p>
+      <p>Every table faces the window — because the best part of a slow coffee is watching the street wake up.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="gallery">
+  <div class="section-head">
+    <div class="eyebrow">Inside Himal Roast</div>
+    <h2>A look around</h2>
+  </div>
+  <div class="gallery">
+    <a href="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=900&q=80" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=500&q=80" alt="Latte art on a wooden table" loading="lazy"></a>
+    <a href="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=900&q=80" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=500&q=80" alt="Coffee beans close up" loading="lazy"></a>
+    <a href="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=900&q=80" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&q=80" alt="Cafe interior seating area" loading="lazy"></a>
+    <a href="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=900&q=80" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=500&q=80" alt="Fresh pastry on a plate" loading="lazy"></a>
+  </div>
+</section>
+
+<section class="section" id="visit">
+  <div class="visit">
+    <div class="visit-info">
+      <div class="eyebrow">Visit</div>
+      <h3>Find us in Jhamsikhel</h3>
+      <div class="visit-row"><div class="k">Address</div><div class="v">Jhamsikhel, Lalitpur, Nepal</div></div>
+      <div class="visit-row"><div class="k">Hours</div><div class="v">Everyday, 7:00 AM – 8:00 PM</div></div>
+
+      <div class="cta-row">
+
+        <a href="https://www.google.com/maps/search/?api=1&query=Jhamsikhel+Lalitpur+Nepal" target="_blank" rel="noopener" class="map-cta">📍 Open in Maps</a>
+      </div>
+    </div>
+    <div>
+      <form id="reserveForm" novalidate>
+        <div>
+          <input type="text" id="nameField" placeholder="Your name" required>
+          <div class="field-error" id="nameError">Please enter your name.</div>
+        </div>
+        <div>
+          <input type="text" id="contactField" placeholder="Phone or email" required>
+          <div class="field-error" id="contactError">Please enter a phone number or email.</div>
+        </div>
+        <div>
+          <textarea id="messageField" placeholder="Table for how many, and when?" required></textarea>
+          <div class="field-error" id="messageError">Let us know your party size and preferred time.</div>
+        </div>
+        <button type="submit">Check reservation (demo)</button>
+        <p class="form-note">Portfolio demo. Use sample details. No booking is sent or saved.</p>
+        <div class="form-success" id="formSuccess">✓ Demo complete. Your entries passed validation. Nothing was sent or saved.</div>
+        <div class="form-error" id="formError"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 Himal Roast Coffee House · Jhamsikhel, Lalitpur</div>
+  <div class="demo-tag">Portfolio demo — built by Ansh Sharma as a sample local business website</div>
+</footer>
+
+<script>
+  // ========== NAVBAR SHRINK ON SCROLL ==========
+  const header = document.querySelector('header');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 80) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+  });
+
+  // ========== FADE-IN SCROLL ANIMATION ==========
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -100px 0px'
+  };
+  
+  const observerCallback = (entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  };
+  
+  const observer = new IntersectionObserver(observerCallback, observerOptions);
+  document.querySelectorAll('.section').forEach(section => {
+    observer.observe(section);
+  });
+
+  // ========== MOBILE MENU TOGGLE ==========
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuToggle.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', isOpen);
+    menuToggle.textContent = isOpen ? '✕' : '☰';
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+    });
+  });
+
+  // ========== RESERVATION FORM VALIDATION + BACKEND SUBMISSION ==========
+  const form = document.getElementById('reserveForm');
+  const nameField = document.getElementById('nameField');
+  const contactField = document.getElementById('contactField');
+  const messageField = document.getElementById('messageField');
+  const successBox = document.getElementById('formSuccess');
+  const errorBox = document.getElementById('formError');
+  const submitButton = form.querySelector('button[type="submit"]');
+
+  function validateField(field, minLength = 1) {
+    return field.value.trim().length > minLength;
+  }
+
+  function toggleError(errorId, isValid) {
+    document.getElementById(errorId).classList.toggle('show', !isValid);
+  }
+
+  // Clear errors when user types
+  [nameField, contactField, messageField].forEach(field => {
+    field.addEventListener('input', () => {
+      const errorMap = {
+        nameField: 'nameError',
+        contactField: 'contactError',
+        messageField: 'messageError'
+      };
+      const errorId = errorMap[field.id];
+      const isValid = validateField(field, field.id === 'nameField' ? 1 : 3);
+      toggleError(errorId, isValid);
+    });
+  });
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    successBox.classList.remove('show');
+    errorBox.classList.remove('show');
+
+    // ===== CLIENT-SIDE VALIDATION =====
+    const nameValid = validateField(nameField, 1);
+    const contactValid = validateField(contactField, 3);
+    const messageValid = validateField(messageField, 3);
+
+    toggleError('nameError', nameValid);
+    toggleError('contactError', contactValid);
+    toggleError('messageError', messageValid);
+
+    // If client-side validation fails, stop here
+    if (!nameValid || !contactValid || !messageValid) {
+      return;
+    }
+
+    // ===== DISABLE SUBMIT BUTTON DURING SUBMISSION =====
+    successBox.classList.add('show');
+    form.reset();
+    successBox.scrollIntoView({block:'nearest'});
+  });
+</script>
+
+</body>
+</html>
+
+
